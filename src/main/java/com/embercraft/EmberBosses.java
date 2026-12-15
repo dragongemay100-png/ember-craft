@@ -2,6 +2,9 @@ package com.embercraft;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -20,7 +23,37 @@ public final class EmberBosses {
     public static final EntityType<EmberBoss> GREEN = register("green_boss");
     public static final EntityType<EmberBoss> BLUE = register("blue_boss");
 
+    private static Boolean previousKeepInventory = null;
+
     private EmberBosses() {}
+
+    public static void beginEvent(ServerLevel level) {
+        if (previousKeepInventory == null) {
+            previousKeepInventory = level.getGameRules().get(GameRules.KEEP_INVENTORY);
+        }
+        level.getGameRules().set(GameRules.KEEP_INVENTORY, true, level.getServer());
+    }
+
+    public static void endEvent(MinecraftServer server) {
+        if (previousKeepInventory == null) return;
+        boolean restoreValue = previousKeepInventory;
+        for (ServerLevel level : server.getAllLevels()) {
+            level.getGameRules().set(GameRules.KEEP_INVENTORY, restoreValue, server);
+        }
+        previousKeepInventory = null;
+    }
+
+    public static boolean hasOtherActiveBoss(MinecraftServer server, EmberBoss excluded) {
+        for (ServerLevel level : server.getAllLevels()) {
+            for (Kind kind : Kind.values()) {
+                EntityType<EmberBoss> bossType = type(kind);
+                if (!level.getEntities(bossType, boss -> boss != excluded && boss.isAlive()).isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     private static EntityType<EmberBoss> register(String name) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, EmberCraft.id(name));
