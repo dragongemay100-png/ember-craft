@@ -4,11 +4,18 @@
   "version": "${version}",
   "name": "Ember Craft",
   "description": "Five rare magical stones with passive inventory powers.",
-  "authors": ["Ember Craft Team"],
+  "authors": [
+    "Ember Craft Team"
+  ],
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.embercraft.EmberCraft"]
+    "main": [
+      "com.embercraft.EmberCraft"
+    ],
+    "client": [
+      "com.embercraft.client.EmberCraftClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
