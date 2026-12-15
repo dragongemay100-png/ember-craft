@@ -32,7 +32,9 @@ public final class EmberBossCommands {
                                             EntityType<EmberBoss> type = EmberBosses.type(kind);
                                             EmberBoss boss = new EmberBoss(type, level);
                                             var pos = context.getSource().getPosition();
-                                            boss.moveTo(pos.x, pos.y, pos.z, context.getSource().getRotation().y, 0.0F);
+                                            boss.setPos(pos.x, pos.y, pos.z);
+                                            boss.setYRot(context.getSource().getRotation().y);
+                                            boss.setXRot(0.0F);
                                             boss.setCustomName(Component.literal("§l§6" + kind.name() + " EMBER BOSS"));
                                             boss.setCustomNameVisible(true);
                                             level.addFreshEntity(boss);
