@@ -6,6 +6,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.gamerules.GameRules;
 
 public final class EmberBossCommands {
     private EmberBossCommands() {}
@@ -31,7 +32,8 @@ public final class EmberBossCommands {
                                         context.getSource().sendFailure(Component.literal("No Ember Bosses are active in this dimension."));
                                         return 0;
                                     }
-                                    context.getSource().sendSuccess(() -> Component.literal("Stopped " + count + " Ember Boss(es)."), true);
+                                    level.getGameRules().set(GameRules.KEEP_INVENTORY, false, level.getServer());
+                                    context.getSource().sendSuccess(() -> Component.literal("Stopped " + count + " Ember Boss(es). Keep Inventory disabled."), true);
                                     return count;
                                 }))
                         .then(Commands.literal("summon")
@@ -62,7 +64,11 @@ public final class EmberBossCommands {
                                             boss.setXRot(0.0F);
                                             boss.setCustomName(Component.literal("§l§6" + kind.name() + " EMBER BOSS"));
                                             boss.setCustomNameVisible(true);
-                                            level.addFreshEntity(boss);
+                                            if (!level.addFreshEntity(boss)) {
+                                                context.getSource().sendFailure(Component.literal("Could not spawn the Ember Boss."));
+                                                return 0;
+                                            }
+                                            level.getGameRules().set(GameRules.KEEP_INVENTORY, true, level.getServer());
                                             context.getSource().sendSuccess(() -> Component.literal("Spawned the " + kind.name().toLowerCase() + " Ember Boss."), true);
                                             return 1;
                                         })))));
