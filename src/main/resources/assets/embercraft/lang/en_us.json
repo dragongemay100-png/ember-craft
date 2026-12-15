@@ -1,8 +1,13 @@
 {
   "item.embercraft.ember_core": "Ember Core",
-  "item.embercraft.black_stone": "Black Stone",
-  "item.embercraft.red_stone": "Red Stone",
-  "item.embercraft.yellow_stone": "Yellow Stone",
-  "item.embercraft.green_stone": "Green Stone",
-  "item.embercraft.blue_stone": "Blue Stone"
+  "item.embercraft.black_stone": "Black",
+  "item.embercraft.red_stone": "Red",
+  "item.embercraft.yellow_stone": "Yellow",
+  "item.embercraft.green_stone": "Green",
+  "item.embercraft.blue_stone": "Blue",
+  "entity.embercraft.black_boss": "Black Ember Boss",
+  "entity.embercraft.red_boss": "Red Ember Boss",
+  "entity.embercraft.yellow_boss": "Yellow Ember Boss",
+  "entity.embercraft.green_boss": "Green Ember Boss",
+  "entity.embercraft.blue_boss": "Blue Ember Boss"
 }

@@ -1,8 +1,13 @@
 {
   "item.embercraft.ember_core": "قلب الجمر",
-  "item.embercraft.black_stone": "الحجر الأسود",
-  "item.embercraft.red_stone": "الحجر الأحمر",
-  "item.embercraft.yellow_stone": "الحجر الأصفر",
-  "item.embercraft.green_stone": "الحجر الأخضر",
-  "item.embercraft.blue_stone": "الحجر الأزرق"
+  "item.embercraft.black_stone": "الأسود",
+  "item.embercraft.red_stone": "الأحمر",
+  "item.embercraft.yellow_stone": "الأصفر",
+  "item.embercraft.green_stone": "الأخضر",
+  "item.embercraft.blue_stone": "الأزرق",
+  "entity.embercraft.black_boss": "زعيم الجمر الأسود",
+  "entity.embercraft.red_boss": "زعيم الجمر الأحمر",
+  "entity.embercraft.yellow_boss": "زعيم الجمر الأصفر",
+  "entity.embercraft.green_boss": "زعيم الجمر الأخضر",
+  "entity.embercraft.blue_boss": "زعيم الجمر الأزرق"
 }
