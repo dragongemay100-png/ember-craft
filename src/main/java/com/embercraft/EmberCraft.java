@@ -17,6 +17,8 @@ public final class EmberCraft implements ModInitializer {
     public void onInitialize() {
         EmberStones.initialize();
         EmberStoneEffects.initialize();
-        LOGGER.info("Ember Craft initialized.");
+        EmberBosses.initialize();
+        EmberBossCommands.initialize();
+        LOGGER.info("Ember Craft initialized with five Ember bosses.");
     }
 }

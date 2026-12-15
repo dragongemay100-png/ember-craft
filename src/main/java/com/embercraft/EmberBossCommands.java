@@ -1,0 +1,43 @@
+package com.embercraft;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+
+public final class EmberBossCommands {
+    private EmberBossCommands() {}
+
+    public static void initialize() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                dispatcher.register(Commands.literal("emberboss")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("summon")
+                                .then(Commands.argument("color", StringArgumentType.word())
+                                        .suggests((context, builder) -> {
+                                            builder.suggest("black"); builder.suggest("red"); builder.suggest("yellow"); builder.suggest("green"); builder.suggest("blue");
+                                            return builder.buildFuture();
+                                        })
+                                        .executes(context -> {
+                                            String color = StringArgumentType.getString(context, "color").toLowerCase();
+                                            EmberBosses.Kind kind;
+                                            try { kind = EmberBosses.Kind.valueOf(color.toUpperCase()); }
+                                            catch (IllegalArgumentException exception) {
+                                                context.getSource().sendFailure(Component.literal("Color must be: black, red, yellow, green, blue"));
+                                                return 0;
+                                            }
+                                            ServerLevel level = context.getSource().getLevel();
+                                            EntityType<EmberBoss> type = EmberBosses.type(kind);
+                                            EmberBoss boss = new EmberBoss(type, level);
+                                            var pos = context.getSource().getPosition();
+                                            boss.moveTo(pos.x, pos.y, pos.z, context.getSource().getRotation().y, 0.0F);
+                                            boss.setCustomName(Component.literal("§l§6" + kind.name() + " EMBER BOSS"));
+                                            boss.setCustomNameVisible(true);
+                                            level.addFreshEntity(boss);
+                                            context.getSource().sendSuccess(() -> Component.literal("Spawned the " + kind.name().toLowerCase() + " Ember Boss."), true);
+                                            return 1;
+                                        })))));
+    }
+}
