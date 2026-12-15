@@ -9,7 +9,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.RemovalReason;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +19,6 @@ import net.minecraft.world.level.gamerules.GameRules;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -36,6 +35,7 @@ public class EmberBoss extends Zombie {
 
         EmberBosses.Kind kind = EmberBosses.kindOf(type);
         this.bossBar = new ServerBossEvent(
+                UUID.randomUUID(),
                 Component.literal(kind.name() + " EMBER BOSS"),
                 bossBarColor(kind),
                 BossEvent.BossBarOverlay.PROGRESS
