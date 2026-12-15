@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "embercraft:item/green_stone"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "embercraft:item/green_stone"
   }
 }

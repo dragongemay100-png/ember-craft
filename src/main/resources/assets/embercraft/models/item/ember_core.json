@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "embercraft:item/ember_core"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "embercraft:item/ember_core"
   }
 }
