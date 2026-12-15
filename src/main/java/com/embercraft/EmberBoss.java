@@ -1,12 +1,13 @@
 package com.embercraft;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -57,7 +58,7 @@ public class EmberBoss extends Zombie {
 
     @Override
     public void die(DamageSource source) {
-        if (!level().isClientSide() && !isRemoved()) {
+        if (level() instanceof ServerLevel serverLevel && !isRemoved()) {
             ServerPlayer killer = null;
             if (source.getEntity() instanceof ServerPlayer player) killer = player;
             else if (source.getDirectEntity() instanceof ServerPlayer player) killer = player;
@@ -69,7 +70,7 @@ public class EmberBoss extends Zombie {
                 }
                 killer.sendSystemMessage(Component.literal("§6You received the matching Ember Stone!"));
             } else {
-                spawnAtLocation(rewardItem());
+                spawnAtLocation(serverLevel, rewardItem());
             }
         }
         super.die(source);
