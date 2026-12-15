@@ -11,6 +11,7 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
 
 public class EmberBoss extends Zombie {
     private boolean emberAbilityUsed = false;
@@ -59,6 +60,18 @@ public class EmberBoss extends Zombie {
     @Override
     public void die(DamageSource source) {
         if (level() instanceof ServerLevel serverLevel && !isRemoved()) {
+            boolean anotherBossAlive = false;
+            for (EmberBosses.Kind kind : EmberBosses.Kind.values()) {
+                EntityType<EmberBoss> type = EmberBosses.type(kind);
+                if (!serverLevel.getEntities(type, boss -> boss != this && boss.isAlive()).isEmpty()) {
+                    anotherBossAlive = true;
+                    break;
+                }
+            }
+            if (!anotherBossAlive) {
+                serverLevel.getGameRules().set(GameRules.KEEP_INVENTORY, false, serverLevel.getServer());
+                serverLevel.getServer().getPlayerList().broadcastSystemMessage(Component.literal("§eKeep Inventory disabled: the Ember Boss fight has ended."), false);
+            }
             ServerPlayer killer = null;
             if (source.getEntity() instanceof ServerPlayer player) killer = player;
             else if (source.getDirectEntity() instanceof ServerPlayer player) killer = player;
