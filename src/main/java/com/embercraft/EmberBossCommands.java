@@ -13,7 +13,7 @@ public final class EmberBossCommands {
     public static void initialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("emberboss")
-                        .requires(source -> source.hasPermission(2))
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("summon")
                                 .then(Commands.argument("color", StringArgumentType.word())
                                         .suggests((context, builder) -> {
