@@ -11,8 +11,8 @@ public final class EmberStoneEffects {
     private EmberStoneEffects() {}
 
     public static void initialize() {
-        ServerTickEvents.END_WORLD_TICK.register(world -> {
-            for (Player player : world.players()) {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            for (Player player : level.players()) {
                 if (has(player, EmberStones.BLACK_STONE)) {
                     player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 45, 2, true, false, true));
                 }
