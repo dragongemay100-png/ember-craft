@@ -60,18 +60,6 @@ public class EmberBoss extends Zombie {
     @Override
     public void die(DamageSource source) {
         if (level() instanceof ServerLevel serverLevel && !isRemoved()) {
-            boolean anotherBossAlive = false;
-            for (EmberBosses.Kind kind : EmberBosses.Kind.values()) {
-                EntityType<EmberBoss> type = EmberBosses.type(kind);
-                if (!serverLevel.getEntities(type, boss -> boss != this && boss.isAlive()).isEmpty()) {
-                    anotherBossAlive = true;
-                    break;
-                }
-            }
-            if (!anotherBossAlive) {
-                serverLevel.getGameRules().set(GameRules.KEEP_INVENTORY, false, serverLevel.getServer());
-                serverLevel.getServer().getPlayerList().broadcastSystemMessage(Component.literal("§eKeep Inventory disabled: the Ember Boss fight has ended."), false);
-            }
             ServerPlayer killer = null;
             if (source.getEntity() instanceof ServerPlayer player) killer = player;
             else if (source.getDirectEntity() instanceof ServerPlayer player) killer = player;
@@ -84,6 +72,13 @@ public class EmberBoss extends Zombie {
                 killer.sendSystemMessage(Component.literal("§6You received the matching Ember Stone!"));
             } else {
                 spawnAtLocation(serverLevel, rewardItem());
+            }
+            if (!EmberBosses.hasOtherActiveBoss(serverLevel.getServer(), this)) {
+                EmberBosses.endEvent(serverLevel.getServer());
+                serverLevel.getServer().getPlayerList().broadcastSystemMessage(
+                        Component.literal("§eThe Ember Boss event has ended. Keep Inventory has been restored."),
+                        false
+                );
             }
         }
         super.die(source);
