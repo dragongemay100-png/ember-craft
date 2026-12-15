@@ -17,23 +17,24 @@ public final class EmberBossCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("stop")
                                 .executes(context -> {
-                                    ServerLevel level = context.getSource().getLevel();
+                                    var server = context.getSource().getServer();
                                     int removed = 0;
-                                    for (EmberBosses.Kind kind : EmberBosses.Kind.values()) {
-                                        EntityType<EmberBoss> type = EmberBosses.type(kind);
-                                        var bosses = level.getEntities(type, boss -> true);
-                                        for (EmberBoss boss : bosses) {
-                                            boss.discard();
-                                            removed++;
+                                    for (ServerLevel level : server.getAllLevels()) {
+                                        for (EmberBosses.Kind kind : EmberBosses.Kind.values()) {
+                                            EntityType<EmberBoss> type = EmberBosses.type(kind);
+                                            var bosses = level.getEntities(type, boss -> true);
+                                            for (EmberBoss boss : bosses) {
+                                                boss.discard();
+                                                removed++;
+                                            }
                                         }
                                     }
+                                    EmberBosses.endEvent(server);
                                     final int count = removed;
-                                    if (count == 0) {
-                                        context.getSource().sendFailure(Component.literal("No Ember Bosses are active in this dimension."));
-                                        return 0;
-                                    }
-                                    level.getGameRules().set(GameRules.KEEP_INVENTORY, false, level.getServer());
-                                    context.getSource().sendSuccess(() -> Component.literal("Stopped " + count + " Ember Boss(es). Keep Inventory disabled."), true);
+                                    context.getSource().sendSuccess(
+                                            () -> Component.literal("Stopped " + count + " Ember Boss(es). Previous Keep Inventory setting restored."),
+                                            true
+                                    );
                                     return count;
                                 }))
                         .then(Commands.literal("summon")
@@ -68,7 +69,7 @@ public final class EmberBossCommands {
                                                 context.getSource().sendFailure(Component.literal("Could not spawn the Ember Boss."));
                                                 return 0;
                                             }
-                                            level.getGameRules().set(GameRules.KEEP_INVENTORY, true, level.getServer());
+                                            EmberBosses.beginEvent(level);
                                             context.getSource().sendSuccess(() -> Component.literal("Spawned the " + kind.name().toLowerCase() + " Ember Boss."), true);
                                             return 1;
                                         })))));
