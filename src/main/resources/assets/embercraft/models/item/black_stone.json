@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "embercraft:item/black_stone"
+  "model": {
+    "type": "minecraft:model",
+    "model": "embercraft:item/black_stone"
   }
 }

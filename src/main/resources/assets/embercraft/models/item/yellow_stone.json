@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "embercraft:item/yellow_stone"
+  "model": {
+    "type": "minecraft:model",
+    "model": "embercraft:item/yellow_stone"
   }
 }
